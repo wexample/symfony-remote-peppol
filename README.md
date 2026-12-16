@@ -1,6 +1,6 @@
 # symfony-remote-peppol
 
-Version: 3.0.0
+Version: 3.0.1
 
 Peppol e-delivery through an access point: participants, documents, transmissions, inbox and webhooks, whatever the provider
 
