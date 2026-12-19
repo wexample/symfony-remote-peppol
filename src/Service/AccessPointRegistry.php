@@ -3,6 +3,7 @@
 namespace Wexample\SymfonyRemotePeppol\Service;
 
 use InvalidArgumentException;
+use Wexample\SymfonyRemote\Class\AbstractCapabilityRegistry;
 use Wexample\SymfonyRemotePeppol\Interface\AccessPointProviderInterface;
 use Wexample\SymfonyRemotePeppol\Interface\DirectoryInterface;
 use Wexample\SymfonyRemotePeppol\Interface\InboxInterface;
@@ -12,16 +13,19 @@ use Wexample\SymfonyRemotePeppol\Interface\WebhookParserInterface;
 /**
  * The access points the application has, by capability. One sends: the one
  * configured (`wexample_symfony_remote_peppol.sender`), or the only sender there is.
+ *
+ * @extends AbstractCapabilityRegistry<AccessPointProviderInterface>
  */
-class AccessPointRegistry
+class AccessPointRegistry extends AbstractCapabilityRegistry
 {
     /**
      * @param iterable<AccessPointProviderInterface> $providers
      */
     public function __construct(
-        private readonly iterable $providers = [],
+        iterable $providers = [],
         private readonly ?string $sender = null,
     ) {
+        parent::__construct($providers);
     }
 
     /**
@@ -64,24 +68,11 @@ class AccessPointRegistry
 
     public function findWebhookParser(string $name): ?WebhookParserInterface
     {
-        return $this->all(WebhookParserInterface::class)[$name] ?? null;
+        return $this->find($name, WebhookParserInterface::class);
     }
 
-    /**
-     * @template T of AccessPointProviderInterface
-     * @param class-string<T> $capability
-     * @return array<string, T>
-     */
-    private function all(string $capability): array
+    protected function getProviderLabel(): string
     {
-        $found = [];
-
-        foreach ($this->providers as $provider) {
-            if ($provider instanceof $capability) {
-                $found[$provider->getName()] = $provider;
-            }
-        }
-
-        return $found;
+        return 'access point';
     }
 }
