@@ -2,8 +2,8 @@
 
 namespace Wexample\SymfonyRemotePeppol\Exception;
 
-use RuntimeException;
+use Wexample\SymfonyRemoteWebhook\Exception\InvalidWebhookException as BaseInvalidWebhookException;
 
-class InvalidWebhookException extends RuntimeException
+class InvalidWebhookException extends BaseInvalidWebhookException
 {
 }

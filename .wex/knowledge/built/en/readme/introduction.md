@@ -5,4 +5,4 @@
 - `PeppolTransmission` tells where a sent document stands: `queued`, `delivered`, `failed`.
 - `ReceivedDocument` is a document that reached us.
 
-An access point offers capabilities, each an interface: `SenderInterface` (send, track), `InboxInterface` (fetch, acknowledge), `WebhookParserInterface` (its news, signed), `DirectoryInterface` (who is on Peppol, accepting what). `FakeAccessPoint` offers them all, in memory, for tests and demos.
+An access point offers capabilities, each an interface: `SenderInterface` (send, track), `InboxInterface` (fetch, acknowledge), `WebhookParserInterface` (its news, signed — the one of `symfony-remote-webhook`, whose answer the webhook route gives), `DirectoryInterface` (who is on Peppol, accepting what). `FakeAccessPoint` offers them all, in memory, for tests and demos.

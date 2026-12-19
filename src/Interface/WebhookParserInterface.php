@@ -5,11 +5,14 @@ namespace Wexample\SymfonyRemotePeppol\Interface;
 use Wexample\SymfonyRemotePeppol\Class\PeppolTransmission;
 use Wexample\SymfonyRemotePeppol\Class\ReceivedDocument;
 use Wexample\SymfonyRemotePeppol\Exception\InvalidWebhookException;
+use Wexample\SymfonyRemoteWebhook\Interface\WebhookParserInterface as BaseWebhookParserInterface;
 
 /**
  * An access point posting its news: a transmission that moved, a document received.
+ *
+ * @extends BaseWebhookParserInterface<list<PeppolTransmission|ReceivedDocument>>
  */
-interface WebhookParserInterface extends AccessPointProviderInterface
+interface WebhookParserInterface extends AccessPointProviderInterface, BaseWebhookParserInterface
 {
     /**
      * Verifies the signature and reduces the call to what it reports; empty for
