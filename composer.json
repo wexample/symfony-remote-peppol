@@ -3,7 +3,7 @@
   "description": "Peppol e-delivery through an access point: participants, documents, transmissions, inbox and webhooks, whatever the provider",
   "type": "library",
   "license": "MIT",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "autoload": {
     "psr-4": {
       "Wexample\\SymfonyRemotePeppol\\": "src/"
@@ -26,8 +26,8 @@
     "symfony/event-dispatcher": "^7.4 || ^8.0",
     "symfony/http-foundation": "^7.4 || ^8.0",
     "symfony/routing": "^7.4 || ^8.0",
-    "wexample/symfony-helpers": ">=20.1.0",
-    "wexample/symfony-remote": ">=3.0.0",
+    "wexample/symfony-helpers": ">=21.0.0",
+    "wexample/symfony-remote": ">=3.1.0",
     "wexample/symfony-remote-webhook": ">=2.0.0"
   },
   "require-dev": {
